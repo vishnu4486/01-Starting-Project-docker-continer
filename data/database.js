@@ -1,10 +1,11 @@
 import { MongoClient } from 'mongodb';
 
-const connectionProtocol = process.env.MONGODB_CONNECTION_PROTOCOL;
+const connectionProtocol =
+  process.env.MONGODB_CONNECTION_PROTOCOL || 'mongodb+srv';
 const clusterAddress = "cluster0.jc0wcdd.mongodb.net";
-const dbUser = process.env.MONGODB_USERNAME;
-const dbPassword = process.env.MONGODB_PASSWORD;
-const dbName = process.env.MONGODB_DB_NAME;
+const dbUser = process.env.MONGODB_USERNAME || "vishnubiradar2035_db_user";
+const dbPassword = process.env.MONGODB_PASSWORD || "AET3rOCaP5udOvOg";
+const dbName = process.env.MONGODB_DB_NAME || "gha-demo";
 
 const uri = `${connectionProtocol}://${dbUser}:${dbPassword}@${clusterAddress}/?retryWrites=true&w=majority`;
 const client = new MongoClient(uri);
